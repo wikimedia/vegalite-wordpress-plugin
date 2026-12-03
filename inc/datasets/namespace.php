@@ -24,7 +24,7 @@ function register_dataset_post_type_support(): void {
 	 * @hook datasets/post_types
 	 * @param array $post_types Array of names for post types which support datasets.
 	 */
-	$supported_post_types = apply_filters( 'datasets/post_types', [ 'post', 'page' ] );
+	$supported_post_types = apply_filters( 'datasets/post_types', [ 'post', 'page' ] ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Public filter name.
 
 	foreach ( $supported_post_types as $post_type ) {
 		add_post_type_support( $post_type, FEATURE_NAME );
