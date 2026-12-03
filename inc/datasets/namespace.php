@@ -71,7 +71,11 @@ function sanitize_filename( string $filename ): string {
  * @return array Array of field details.
  */
 function csv_to_json( string $csv, ?int $row_limit = null ): array {
-	/** @var array rows -- fix in-editor type hinting. */
+	/**
+	 * Parsed CSV rows, typed for in-editor hinting.
+	 *
+	 * @var array $rows
+	 */
 	$rows = array_map(
 		'str_getcsv',
 		array_slice(
