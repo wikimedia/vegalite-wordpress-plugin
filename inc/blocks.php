@@ -112,17 +112,21 @@ function get_chart_spec( array $attributes ) : ?array {
  */
 function render_visualization_block( array $attributes, $content, $block ) : string {
 	$json     = get_chart_spec( $attributes );
-	$chart_id = $attributes['chartId'] ?? uniqid( 'chart-' );
+	$chart_id = $attributes['chartId'] ?? '';
 
-	$breakpoints = compute_breakpoint( $chart_id, $block->context['vegalite-plugin/breakpoints'] ?? [] );
+	$breakpoints = ! empty( $chart_id )
+		? compute_breakpoint( $chart_id, $block->context['vegalite-plugin/breakpoints'] ?? [] )
+		: [];
 
 	// Do not continue if we do not have a json string.
 	if ( empty( $json ) ) {
 		return '';
 	}
 
-	$datavis = sprintf( '%1$s-datavis', $chart_id );
-	$config  = sprintf( '%1$s-config', $chart_id );
+	// Ensure unique DOM IDs per rendered block even when blocks are duplicated.
+	$instance_id = wp_unique_id( ( ! empty( $chart_id ) ? $chart_id : 'chart' ) . '-' );
+	$datavis     = sprintf( '%1$s-datavis', $instance_id );
+	$config      = sprintf( '%1$s-config', $instance_id );
 
 	// Reserve space for the container, to minimize CLS. Write a max-width and aspect
 	// ratio so browser reserve space properly even when chart is capped in width.
