@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
 <ruleset>
+	<rule ref="HM" />
+
 	<!-- Turn off rules which feel superfluous or distracting within test files. -->
 	<rule ref="Squiz.Commenting.FunctionComment.Missing">
 		<exclude-pattern>tests/*</exclude-pattern>
