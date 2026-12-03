@@ -11,7 +11,7 @@ namespace Vegalite_Plugin\Assets;
 /**
  * Connect namespace functions to actions & hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'enqueue_block_assets', __NAMESPACE__ . '\\register_vega' );
 }
 
@@ -23,7 +23,7 @@ function bootstrap() : void {
  *
  * @return void
  */
-function register_vega() : void {
+function register_vega(): void {
 	$plugin_assets_dir = plugin_dir_url( __DIR__ ) . 'assets/';
 	wp_register_script( 'vega', $plugin_assets_dir . 'vega.6.2.0.js', [], '6.2.0' );
 	wp_register_script( 'vega-lite', $plugin_assets_dir . 'vega-lite.6.4.3.js', [ 'vega' ], '6.4.3' );

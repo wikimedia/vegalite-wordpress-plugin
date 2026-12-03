@@ -10,14 +10,14 @@ const FEATURE_NAME = 'datasets';
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'init', __NAMESPACE__ . '\\register_dataset_post_type_support' );
 }
 
 /**
  * Register the datasets post type supports value on the appropriate post types.
  */
-function register_dataset_post_type_support() : void {
+function register_dataset_post_type_support(): void {
 	/**
 	 * Allow dataset support to be extended to additional post types beyond the defaults.
 	 *
@@ -36,10 +36,10 @@ function register_dataset_post_type_support() : void {
  *
  * @return string[] Supported post type array.
  */
-function get_supported_post_types() : array {
+function get_supported_post_types(): array {
 	return array_filter(
 		get_post_types(),
-		function( $post_type ) : bool {
+		function ( $post_type ): bool {
 			return post_type_supports( $post_type, FEATURE_NAME );
 		}
 	);
@@ -53,7 +53,7 @@ function get_supported_post_types() : array {
  * @param string $filename Raw filename.
  * @return string Sanitized filename.
  */
-function sanitize_filename( string $filename ) : string {
+function sanitize_filename( string $filename ): string {
 	$filename = preg_replace( '/(\.csv)?$/', '', trim( strtolower( $filename ) ) );
 	$filename = preg_replace( '/[^a-z0-9_]+/', '-', $filename );
 	$filename = preg_replace( '/(^-|-$)/', '', $filename );
@@ -70,7 +70,7 @@ function sanitize_filename( string $filename ) : string {
  * @param int    $row_limit Maximum number of rows to return.
  * @return array Array of field details.
  */
-function csv_to_json( string $csv, ?int $row_limit = null ) : array {
+function csv_to_json( string $csv, ?int $row_limit = null ): array {
 	/** @var array rows -- fix in-editor type hinting. */
 	$rows = array_map(
 		'str_getcsv',
@@ -84,7 +84,7 @@ function csv_to_json( string $csv, ?int $row_limit = null ) : array {
 	$data = array_slice( $rows, 1 );
 	return array_reduce(
 		$data,
-		function( $carry, $row ) use ( $headers ) {
+		function ( $carry, $row ) use ( $headers ) {
 			$object = [];
 			foreach ( $headers as $idx => $field ) {
 				$value = $row[ $idx ];
@@ -103,7 +103,7 @@ function csv_to_json( string $csv, ?int $row_limit = null ) : array {
  * @param array|string $data Data, as CSV string or JSON array.
  * @return array
  */
-function infer_field_types( $data ) : array {
+function infer_field_types( $data ): array {
 	if ( is_string( $data ) ) {
 		$data = csv_to_json( $data, 1 );
 	}
@@ -117,7 +117,7 @@ function infer_field_types( $data ) : array {
 		// See https://vega.github.io/vega-lite/docs/type.html for more details.
 		if ( is_numeric( $value ) || is_numeric( preg_replace( '/%$/', '', $value ) ) ) {
 			$field['type'] = 'quantitative';
-		} else if ( strtotime( $value ) !== false ) {
+		} elseif ( strtotime( $value ) !== false ) {
 			$field['type'] = 'temporal';
 		}
 		$fields[] = $field;

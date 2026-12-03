@@ -12,7 +12,7 @@ const META_KEY = 'csv_datasets';
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'init', __NAMESPACE__ . '\\register_dataset_meta' );
 	add_filter( 'ep_prepare_meta_data', __NAMESPACE__ . '\\do_not_index_dataset_meta' );
 }
@@ -41,7 +41,7 @@ function register_dataset_meta() {
  * @param int $post_id Post ID.
  * @return array Datasets array stored in meta.
  */
-function get_dataset_meta( int $post_id ) : array {
+function get_dataset_meta( int $post_id ): array {
 	$datasets = get_post_meta( $post_id, META_KEY, true );
 
 	if ( empty( $datasets ) || ! is_array( $datasets ) ) {
@@ -57,11 +57,11 @@ function get_dataset_meta( int $post_id ) : array {
  * @param int $post_id Post ID.
  * @return array Datasets array.
  */
-function get_datasets( int $post_id ) : array {
+function get_datasets( int $post_id ): array {
 	$datasets = get_dataset_meta( $post_id );
 
 	return array_map(
-		function( $filename ) use ( $datasets ) : array {
+		function ( $filename ) use ( $datasets ): array {
 			return [
 				'filename' => $filename,
 				'content'  => $datasets[ $filename ],
@@ -78,7 +78,7 @@ function get_datasets( int $post_id ) : array {
  * @param string $filename Filename (key) of the dataset to return.
  * @return ?array [ filename, content ] array, or null if no match.
  */
-function get_dataset( int $post_id, string $filename ) : ?array {
+function get_dataset( int $post_id, string $filename ): ?array {
 	$datasets = get_dataset_meta( $post_id );
 
 	$filename = Datasets\sanitize_filename( $filename );
@@ -100,7 +100,7 @@ function get_dataset( int $post_id, string $filename ) : ?array {
  * @param string $content  CSV string contents of the dataset.
  * @return bool True on successful update, false on failure.
  */
-function update_dataset( int $post_id, string $filename, string $content ) : bool {
+function update_dataset( int $post_id, string $filename, string $content ): bool {
 	$meta_value = get_dataset_meta( $post_id );
 
 	$filename = Datasets\sanitize_filename( $filename );
@@ -124,7 +124,7 @@ function update_dataset( int $post_id, string $filename, string $content ) : boo
  * @param string $filename String filename of dataset to delete.
  * @return bool True on successful delete, false on failure.
  */
-function delete_dataset( int $post_id, string $filename ) : bool {
+function delete_dataset( int $post_id, string $filename ): bool {
 	$meta_value = get_dataset_meta( $post_id );
 
 	if ( empty( $meta_value ) || ! isset( $meta_value[ $filename ] ) ) {

@@ -15,7 +15,7 @@ use WP_REST_Server;
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'rest_api_init', __NAMESPACE__ . '\\register_dataset_routes' );
 	add_action( 'rest_pre_serve_request', __NAMESPACE__ . '\\deliver_dataset_as_csv', 10, 4 );
 }
@@ -25,7 +25,7 @@ function bootstrap() : void {
  *
  * @return array Dataset schema as array.
  */
-function get_dataset_schema() : array {
+function get_dataset_schema(): array {
 	return [
 		'filename' => [
 			'description' => __( 'Filename to use for the dataset.', 'datavis' ),
@@ -58,7 +58,7 @@ function get_dataset_schema() : array {
  *
  * @return void
  */
-function register_dataset_routes() : void {
+function register_dataset_routes(): void {
 	foreach ( Datasets\get_supported_post_types() as $post_type ) {
 		// REST route lookup logic adapted from rest_get_route_for_post_type_items.
 		$post_type = get_post_type_object( $post_type );
@@ -155,8 +155,6 @@ function get_post( $post_id ) {
 	return $post;
 }
 
-
-
 /**
  * Checks if a given request has access to edit a post.
  *
@@ -192,7 +190,7 @@ function edit_post_datasets_permissions_check( $request ) {
  * @param WP_REST_Request $request Full details about the request.
  * @return array Array of computed dataset properties (includes original filename).
  */
-function get_computed_dataset_properties( array $dataset, WP_REST_Request $request ) : array {
+function get_computed_dataset_properties( array $dataset, WP_REST_Request $request ): array {
 	$rest_route_url = untrailingslashit( $request->get_route() );
 	// Handle requests to both /datasets/ and /datasets/:filename.
 	if ( substr( $rest_route_url, -9 ) === '/datasets' ) {
@@ -228,7 +226,7 @@ function get_datasets( WP_REST_Request $request ) {
 
 	return rest_ensure_response(
 		array_map(
-			function( $dataset ) use ( $request ) : array {
+			function ( $dataset ) use ( $request ): array {
 				// Return a no-content version of the dataset.
 				return get_computed_dataset_properties( $dataset, $request );
 			},

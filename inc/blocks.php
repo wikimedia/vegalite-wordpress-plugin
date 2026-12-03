@@ -8,14 +8,14 @@ namespace Vegalite_Plugin\Blocks;
 /**
  * Connect namespace functions to actions & hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'init', __NAMESPACE__ . '\\register_blocks' );
 }
 
 /**
  * Register our block with the PHP framework.
  */
-function register_blocks() : void {
+function register_blocks(): void {
 	$blocks_folder = dirname( __DIR__ ) . '/build/blocks';
 
 	register_block_type_from_metadata( $blocks_folder . '/responsive-container' );
@@ -35,7 +35,7 @@ function register_blocks() : void {
  * @param array  $breakpoints Dictionary of pixel breakpoint min-widths keyed by chart ID.
  * @return array Array with 'min-width' and 'max-width' properties whenever relevant.
  */
-function compute_breakpoint( string $chart_id, array $breakpoints ) : array {
+function compute_breakpoint( string $chart_id, array $breakpoints ): array {
 	if ( empty( $breakpoints ) ) {
 		return [];
 	}
@@ -69,7 +69,7 @@ function compute_breakpoint( string $chart_id, array $breakpoints ) : array {
  * @param string $attribute_name Name of attribute, e.g. data-max-width.
  * @param any    $value          Value of attribute.
  */
-function maybe_render_attribute( string $attribute_name, $value ) : void {
+function maybe_render_attribute( string $attribute_name, $value ): void {
 	if ( ! empty( $value ) ) {
 		echo sprintf( '%s="%s"', esc_attr( $attribute_name ), esc_attr( $value ) );
 	}
@@ -87,7 +87,7 @@ function maybe_render_attribute( string $attribute_name, $value ) : void {
  * @param array $attributes Block attributes.
  * @return array|null Vega Lite specification, or null if none could be read.
  */
-function get_chart_spec( array $attributes ) : ?array {
+function get_chart_spec( array $attributes ): ?array {
 	if ( ! empty( $attributes['chartSpec'] ) ) {
 		$decoded = base64_decode( $attributes['chartSpec'], true );
 		if ( $decoded === false ) {
@@ -110,7 +110,7 @@ function get_chart_spec( array $attributes ) : ?array {
  *
  * @return string
  */
-function render_visualization_block( array $attributes, $content, $block ) : string {
+function render_visualization_block( array $attributes, $content, $block ): string {
 	$json     = get_chart_spec( $attributes );
 	$chart_id = $attributes['chartId'] ?? uniqid( 'chart-' );
 
