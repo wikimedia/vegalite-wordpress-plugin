@@ -6,12 +6,14 @@ on:
     paths:
       - '**.php'
       - '**.json'
+      - 'phpcs.xml'
   pull_request:
     branches:
       - '**'
     paths:
       - '**.php'
       - '**.json'
+      - 'phpcs.xml'
 
 jobs:
   build:
