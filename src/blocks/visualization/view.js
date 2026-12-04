@@ -43,8 +43,18 @@ function initializeDatavisBlock( element ) {
 		return;
 	}
 
-	const jsonElement = document.getElementById( config );
-	if ( ! jsonElement ) {
+	const findBlockElement = ( id ) => {
+		for ( const candidate of element.querySelectorAll( '[id]' ) ) {
+			if ( candidate.id === id ) {
+				return candidate;
+			}
+		}
+		return document.getElementById( id );
+	};
+
+	const jsonElement = findBlockElement( config );
+	const visNode = findBlockElement( datavis );
+	if ( ! jsonElement || ! visNode ) {
 		return;
 	}
 
@@ -63,18 +73,20 @@ function initializeDatavisBlock( element ) {
 		: {};
 
 	// Render if possible and necessary.
-	if ( typeof vegaEmbed === 'function' && ! jsonElement.classList.contains( 'vega-embed' ) ) {
+	if (
+		typeof vegaEmbed === 'function' &&
+		! visNode.classList.contains( 'vega-embed' ) &&
+		! window.vegaLitePlugin.visualizations.has( visNode )
+	) {
 		const spec = JSON.parse( jsonElement.textContent );
 		vegaEmbed(
-			document.getElementById( element.dataset.datavis ),
+			visNode,
 			spec,
 			{
 				actions: false,
 				...embedOptions,
 			}
 		).then( ( { view } ) => {
-			const visNode = document.getElementById( element.dataset.datavis );
-
 			// Add initialized visualization to Map, keyed by parent DOM node.
 			window.vegaLitePlugin.visualizations.set( visNode, {
 				id: element.dataset.datavis,
